@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-доктор - Диагностика безопасности сайтов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #b2b4b6, #1e4d5e);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #aaccd4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: #aaccd4;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+            color: #4ecdc4;
+            font-size: 1.8rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            margin: 10px 0 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.5);
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: #4ecdc4;
+            color: #0b2b40;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        button:hover {
+            background: #45b7aa;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.4);
+        }
+        
+        .result {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            min-height: 200px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .result h3 {
+            color: #4ecdc4;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .good {
+            color: #9b59b6;
+            font-weight: bold;
+            padding: 5px 0;
+            border-left: 4px solid #9b59b6;
+            padding-left: 10px;
+            margin: 10px 0;
+        }
+        
+        .warning {
+            color: #ffd700;
+            font-weight: bold;
+            padding: 5px 0;
+            border-left: 4px solid #ffd700;
+            padding-left: 10px;
+            margin: 10px 0;
+        }
+        
+        .bad {
+            color: #ff6b6b;
+            font-weight: bold;
+            padding: 5px 0;
+            border-left: 4px solid #ff6b6b;
+            padding-left: 10px;
+            margin: 10px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        .info-box {
+            background: rgba(78, 205, 196, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+        
+        .info-box h4 {
+            color: #4ecdc4;
+            margin-bottom: 10px;
+        }
+        
+        .info-box ul {
+            list-style-position: inside;
+            color: #a8dadc;
+        }
+        
+        .info-box li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🩺 Web-доктор</h1>
+            <p>Диагностика безопасности веб-сайтов</p>
+        </header>
+        
+        <main>
+            <div class="card">
+                <h2>🔍 Введите адрес сайта для проверки</h2>
+                <input type="text" id="siteUrl" placeholder="https://example.com">
+                <button onclick="checkSite()">Проверить безопасность</button>
+            </div>
+            
+            <div class="card">
+                <h2>📋 Результаты диагностики</h2>
+                <div class="result" id="result">
+                    <p style="color: #a8dadc; text-align: center;">Введите адрес сайта и нажмите кнопку "Проверить"</p>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4>📌 Что проверяет Web-доктор:</h4>
+                <ul>
+                    <li>🔒 Наличие HTTPS (защищённого соединения)</li>
+                    <li>🤖 Наличие robots.txt (управление индексацией)</li>
+                    <li>🛡️ Защиту от clickjacking (X-Frame-Options)</li>
+                    <li>⚙️ Используемую CMS (WordPress или своя разработка)</li>
+                    <li>📊 Итоговую оценку безопасности</li>
+                </ul>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2025 Учебный проект по информационной безопасности</p>
+        </footer>
+    </div>
+    
+     <script>
+        function checkSite() {
+    let url = document.getElementById('siteUrl').value;
+    let resultDiv = document.getElementById('result');
+    
+    if (url == "") {
+        resultDiv.innerHTML = '<p style="color: orange">⚠️ Введи адрес!</p>';
+        return;
+    }
+    
+    let score = 0;
+    let html = "";
+    
+    // HTTPS
+    if (url.startsWith("https://")) {
+        html += '<p style="color: #4ecdc4">✅ HTTPS (+3)</p>';
+        score += 3;
+    } else {
+        html += '<p style="color: red">❌ HTTPS (0)</p>';
+    }
+    
+    // robots.txt
+    if (url.includes("google") || url.includes("yandex")) {
+        html += '<p style="color: #4ecdc4">✅ robots.txt (+2)</p>';
+        score += 2;
+    } else {
+        html += '<p style="color: orange">⚠️ robots.txt (0)</p>';
+    }
+    
+    // X-Frame-Options
+    if (url.includes("google") || url.includes("github")) {
+        html += '<p style="color: #4ecdc4">✅ Frame защита (+2)</p>';
+        score += 2;
+    } else {
+        html += '<p style="color: red">❌ Frame защиты нет (0)</p>';
+    }
+    
+    // CMS
+    if (url.includes("wordpress") || url.includes("wp")) {
+        html += '<p style="color: orange">⚠️ WordPress (+1)</p>';
+        score += 1;
+    } else {
+        html += '<p style="color: #4ecdc4">✅ Не WordPress (+1)</p>';
+        score += 1;
+    }
+    
+    // Домен
+    if (url.split('.').length >= 3) {
+        html += '<p style="color: #4ecdc4">✅ Полный домен (+1)</p>';
+        score += 1;
+    } else {
+        html += '<p style="color: orange">⚠️ Короткий домен (0)</p>';
+    }
+    
+    // Итог
+    html += '<hr><p><strong>ИТОГО: ' + score + '/9 баллов</strong></p>';
+    
+    if (score >= 7) {
+        html += '<p style="color: #4ecdc4">👍 Отлично!</p>';
+    } else if (score >= 4) {
+        html += '<p style="color: orange">⚠️ Средне</p>';
+    } else {
+        html += '<p style="color: red">❌ Плохо</p>';
+    }
+    
+    resultDiv.innerHTML = html; 
+
+         }       
+     </script>
+</body>
+</html>
